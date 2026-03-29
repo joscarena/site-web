@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Contactez Chez Soi Immobilier - Une question ? Un projet ? Nos conseillers sont à votre disposition pour vous accompagner dans votre recherche immobilière.">
+    <meta name="keywords" content="contact, immobilier, devis, rendez-vous, conseiller immobilier">
+    <meta name="author" content="Chez Soi Immobilier">
+    <meta property="og:title" content="Contact | Chez Soi Immobilier">
+    <meta property="og:description" content="Contactez nos conseillers pour votre projet immobilier">
+    <meta property="og:type" content="website">
+    <title>Contact | Chez Soi Immobilier</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css">
+    
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D4AF37'><path d='M12 3L3 9L12 15L21 9L12 3Z'/><path d='M3 15L12 21L21 15'/><path d='M3 11L12 17L21 11'/></svg>">
+    
+    <style>
+        .contact-card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            height: 100%;
+        }
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .contact-icon i {
+            font-size: 24px;
+            color: var(--primary);
+        }
+        .form-control, .form-select {
+            background: var(--background);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 12px 15px;
+            border-radius: 10px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        .invalid-feedback {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        #map {
+            height: 300px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .office-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 100px;
+            background: #25D366;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        .whatsapp-float i {
+            font-size: 30px;
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                right: 20px;
+                bottom: 20px;
+                width: 50px;
+                height: 50px;
+            }
+            .whatsapp-float i {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    
+    <div class="dark-mode-toggle">
+        <button id="darkModeBtn" class="dark-mode-btn" aria-label="Changer de mode clair/sombre">
+            <i class="bi bi-moon-stars-fill"></i>
+        </button>
+    </div>
+    
+    <div class="whatsapp-float" onclick="window.open('https://wa.me/2290149716765', '_blank')">
+        <i class="bi bi-whatsapp"></i>
+    </div>
+    
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-name">Chez Soi</span>
+                <span class="brand-sub">Immobilier</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="apropos.html">À propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="proprietes.html">Propriétés</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <main id="main-content">
+        <section class="page-hero" style="background: linear-gradient(135deg, var(--primary) 0%, #1a3a5f 100%); padding: 60px 0; text-align: center; color: white;">
+            <div class="container">
+                <h1 data-aos="fade-up" style="font-size: 2.5rem; font-weight: 700;">Contactez-nous</h1>
+                <p data-aos="fade-up" data-aos-delay="100" style="font-size: 1.1rem;">Une question ? Un projet ? Nos conseillers sont à votre écoute</p>
+            </div>
+        </section>
+
+        <section class="contact-section py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="bi bi-envelope-paper"></i>
+                            </div>
+                            <h3 class="mb-4">Envoyez-nous un message</h3>
+                            <form id="contactForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Nom complet *</label>
+                                        <input type="text" id="name" name="name" class="form-control" required>
+                                        <div class="invalid-feedback">Veuillez entrer votre nom</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Email *</label>
+                                        <input type="email" id="email" name="email" class="form-control" required>
+                                        <div class="invalid-feedback">Email invalide</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Téléphone</label>
+                                        <input type="tel" id="phone" name="phone" class="form-control">
+                                        <div class="invalid-feedback">Numéro invalide</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Continent recherché *</label>
+                                        <select id="continent" name="continent" class="form-select" required>
+                                            <option value="">Sélectionnez</option>
+                                            <option>Afrique</option>
+                                            <option>Europe</option>
+                                            <option>Amérique</option>
+                                            <option>Asie</option>
+                                            <option>Océanie</option>
+                                        </select>
+                                        <div class="invalid-feedback">Sélectionnez un continent</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Budget (USD)</label>
+                                        <input type="number" id="budget" name="budget" class="form-control" placeholder="Ex: 1000000">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Type de bien *</label>
+                                        <select id="propertyType" name="propertyType" class="form-select" required>
+                                            <option value="">Sélectionnez</option>
+                                            <option>Villa</option>
+                                            <option>Appartement</option>
+                                            <option>Penthouse</option>
+                                            <option>Mansion</option>
+                                            <option>Terrain</option>
+                                        </select>
+                                        <div class="invalid-feedback">Sélectionnez un type</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Message *</label>
+                                        <textarea id="message" name="message" rows="5" class="form-control" required></textarea>
+                                        <div class="invalid-feedback">Message trop court (minimum 10 caractères)</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-luxury w-100">Envoyer le message <i class="bi bi-send"></i></button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <h3 class="mb-4">Nos coordonnées</h3>
+                            <div class="row g-3 mb-4">
+                                <div class="col-12">
+                                    <p><i class="bi bi-telephone-fill text-secondary me-2"></i> <strong>Téléphone :</strong> +229 01 23 45 67</p>
+                                    <p><i class="bi bi-envelope-fill text-secondary me-2"></i> <strong>Email :</strong> contact@chezsoi-immobilier.com</p>
+                                    <p><i class="bi bi-clock-fill text-secondary me-2"></i> <strong>Horaires :</strong> Lundi - Samedi, 8h30 - 18h00</p>
+                                </div>
+                            </div>
+                            
+                            <h4 class="mb-3">Nos bureaux</h4>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-4">
+                                    <div class="office-card">
+                                        <i class="bi bi-building fs-2 text-secondary"></i>
+                                        <p class="mt-2 mb-0"><strong>Paris</strong><br>France</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="office-card">
+                                        <i class="bi bi-building fs-2 text-secondary"></i>
+                                        <p class="mt-2 mb-0"><strong>Dubaï</strong><br>Émirats Arabes Unis</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="office-card">
+                                        <i class="bi bi-building fs-2 text-secondary"></i>
+                                        <p class="mt-2 mb-0"><strong>Cotonou</strong><br>Bénin</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="map"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4" data-aos="fade-up">
+                    <div class="col-12">
+                        <div class="contact-card text-center">
+                            <h3>Besoin d'un rappel ?</h3>
+                            <p>Laissez-nous vos coordonnées et nous vous rappelons dans les plus brefs délais.</p>
+                            <form id="callbackForm" class="row g-3 justify-content-center">
+                                <div class="col-md-4">
+                                    <input type="tel" id="callbackPhone" class="form-control" placeholder="Votre téléphone *" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id="callbackTime" class="form-select">
+                                        <option>Dès que possible</option>
+                                        <option>Matin (9h-12h)</option>
+                                        <option>Après-midi (14h-17h)</option>
+                                        <option>Soir (18h-20h)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="submit" class="btn btn-luxury w-100">Rappelez-moi</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand">
+                        <span class="brand-name">Chez Soi</span>
+                        <span class="brand-sub">Immobilier</span>
+                    </div>
+                    <p class="footer-description">L'excellence immobilière internationale. Votre maison de rêve n'attend que vous.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h4 class="footer-title">Liens rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="apropos.html">À propos</a></li>
+                        <li><a href="proprietes.html">Propriétés</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h4 class="footer-title">Nos bureaux</h4>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-geo-alt"></i> Paris, France</li>
+                        <li><i class="bi bi-geo-alt"></i> Dubaï, Émirats Arabes Unis</li>
+                        <li><i class="bi bi-geo-alt"></i> Cotonou, Bénin</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-envelope"></i> contact@chezsoi-immobilier.com</li>
+                        <li><i class="bi bi-telephone"></i> +229 01 23 45 67</li>
+                        <li><i class="bi bi-clock"></i> Lun-Sam : 8h30 - 18h00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Chez Soi Immobilier - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+    <button id="backToTop" class="back-to-top" aria-label="Retour en haut"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="js/properties-data.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/compare.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/pagination.js"></script>
+    <script src="js/form-validation.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/tour.js"></script>
+    <script src="js/accessibility.js"></script>
+    <script src="js/performance.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+        
+        // Initialisation de la carte Leaflet
+        var map = L.map('map').setView([6.5, 2.5], 4);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        }).addTo(map);
+        
+        var markers = [
+            { lat: 48.8566, lng: 2.3522, name: "Paris, France" },
+            { lat: 25.2048, lng: 55.2708, name: "Dubaï, Émirats Arabes Unis" },
+            { lat: 6.3703, lng: 2.3912, name: "Cotonou, Bénin" }
+        ];
+        
+        markers.forEach(function(m) {
+            L.marker([m.lat, m.lng]).addTo(map).bindPopup(m.name);
+        });
+    </script>
+</body>
+</html>
